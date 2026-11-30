@@ -1,6 +1,6 @@
 # AI チャット機能 — 実装状況と今後の検討事項
 
-> 対象: Ateliers AI Assistant / AI チャット機能  
+> 対象: atelier-yuu AI Assistant / AI チャット機能  
 > 記録日: 2026-10-28  
 > 状態: **Phase 1 のモデル検証機能は実装完了。Phase 2 の明示保存・共通基盤を追加**  
 > 位置付け: [AI チャット](ai-chat.md) を補完する実装判断・制約の記録  

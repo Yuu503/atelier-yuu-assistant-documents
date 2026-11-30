@@ -1,7 +1,7 @@
-# Ateliers AI Assistant — 通知・情報収集 UI 再改修 Codex 実装指示
+# atelier-yuu AI Assistant — 通知・情報収集 UI 再改修 Codex 実装指示
 
 - 作成日: 2026-10-29
-- 対象: `ateliers-ai-assistant` アプリケーションおよび `ateliers-ai-assistant-documents`
+- 対象: `atelier-yuu-ai-assistant` アプリケーションおよび `atelier-yuu-ai-assistant-documents`
 - 位置づけ: Phase 4 実装後の UI・通知管理機能の追加改修
 - 基本方針: 既存の WinUI 3 / MVVM / Worker / SQLite / EF Core 構成を維持し、段階的に実装する。
 
@@ -9,7 +9,7 @@
 
 既存の通知・情報収集画面は、情報源、通知一覧、記事詳細の分離により改善済み。今回の目的は、常駐状態のグローバル操作と、通知の確認・後からの再参照・分類を実用的にすること。
 
-着手前に現行コードと `ateliers-ai-assistant-documents/ui-design/`、`features/web-monitoring.md`、`features/web-monitoring-implementation-status.md`、`features/background-worker.md`、`data-design.md`、`architecture.md` を確認し、現状との相違があれば実コードを優先して差分を報告すること。既存の動作を推測で書き換えないこと。
+着手前に現行コードと `atelier-yuu-ai-assistant-documents/ui-design/`、`features/web-monitoring.md`、`features/web-monitoring-implementation-status.md`、`features/background-worker.md`、`data-design.md`、`architecture.md` を確認し、現状との相違があれば実コードを優先して差分を報告すること。既存の動作を推測で書き換えないこと。
 
 ## 2. 実装範囲
 
@@ -80,7 +80,7 @@
 
 ## 4. UI 設計・操作性
 
-- `ateliers-ai-assistant-documents/ui-design/` を基準とし、現在の WinUI 3 の UI を継続する。Blazor への移行は行わない。
+- `atelier-yuu-ai-assistant-documents/ui-design/` を基準とし、現在の WinUI 3 の UI を継続する。Blazor への移行は行わない。
 - 情報源ペイン・通知一覧・記事詳細の現行構造を活かす。日付見出し、未読マーカー、ブックマーク、タグは情報密度を増やしすぎず配置する。
 - 小さいウィンドウ幅、キーボード操作、スクロール、空状態、通信失敗、Worker 停止状態を確認する。
 - UI と Worker の状態を共有する仕組みは既存サービスを再利用する。表示用のローカル状態を真実の情報源にしない。

@@ -3,10 +3,10 @@
 ## 対象リポジトリ
 
 アプリケーション:
-`yuu-git\ateliers-ai-assistant`
+`Yuu503\atelier-yuu-ai-assistant`
 
 設計ドキュメント:
-`yuu-git\ateliers-ai-assistant-documents`
+`Yuu503\atelier-yuu-ai-assistant-documents`
 
 ## 作業開始前の確認
 
@@ -79,10 +79,10 @@ Phase 2 はチャットアプリの高機能化を目的としません。ChatGP
 
 以下は Release 用の保存先です。後続の確認済み追加要件として、Debug は Roaming / Local ともに `Ai-Assistant.Debug` に分離します。既存データを移動・コピーせず Release 用に維持し、設定画面に使用中のデータ環境を表示します。詳細は [保存方針](data-storage-policy.md#debug--release-の分離2026-10-29-追加) を参照してください。
 
-- 設定: `%APPDATA%\Ateliers-Dev\Ai-Assistant\settings.json`
-- DB: `%LOCALAPPDATA%\Ateliers-Dev\Ai-Assistant\data\assistant.db`
-- ログ: `%LOCALAPPDATA%\Ateliers-Dev\Ai-Assistant\logs\`
-- キャッシュ: `%LOCALAPPDATA%\Ateliers-Dev\Ai-Assistant\cache\`
+- 設定: `%APPDATA%\atelier-yuu\Ai-Assistant\settings.json`
+- DB: `%LOCALAPPDATA%\atelier-yuu\Ai-Assistant\data\assistant.db`
+- ログ: `%LOCALAPPDATA%\atelier-yuu\Ai-Assistant\logs\`
+- キャッシュ: `%LOCALAPPDATA%\atelier-yuu\Ai-Assistant\cache\`
 
 ### 設定画面に追加する機能
 

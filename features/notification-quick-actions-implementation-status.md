@@ -66,15 +66,15 @@ title: 通知一覧のクイック操作・実装状況
 | `tests/NotificationQuickActionTests.cs`・`Program.cs` | 実 SQLite／JSON、削除・設定失敗・順序・連打の追加検証と登録 |
 | `tests/Verify-UiRefactoring.ps1` | 実ダイアログの CheckBox／Button と設定 CheckBox を Automation で操作 |
 
-上表の層名は `src/Ateliers.Ai.Assistant.*`、テスト C# は `tests/Ateliers.Ai.Assistant.Desktop.Tests/` を省略している。関連ドキュメントとアプリ README も更新した。
+上表の層名は `src/AtelierYuu.Ai.Assistant.*`、テスト C# は `tests/AtelierYuu.Ai.Assistant.Desktop.Tests/` を省略している。関連ドキュメントとアプリ README も更新した。
 
 ## 確認
 
 ```powershell
-dotnet build src/Ateliers.Ai.Assistant.Desktop -p:Platform=x64 -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=false
-dotnet build src/Ateliers.Ai.Assistant.Desktop -c Release -p:Platform=x64 -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=false
-dotnet run --project tests/Ateliers.Ai.Assistant.Desktop.Tests
-dotnet run --project tests/Ateliers.Ai.Assistant.Desktop.Tests -c Release
+dotnet build src/AtelierYuu.Ai.Assistant.Desktop -p:Platform=x64 -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=false
+dotnet build src/AtelierYuu.Ai.Assistant.Desktop -c Release -p:Platform=x64 -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=false
+dotnet run --project tests/AtelierYuu.Ai.Assistant.Desktop.Tests
+dotnet run --project tests/AtelierYuu.Ai.Assistant.Desktop.Tests -c Release
 pwsh -File tests/Verify-UiRefactoring.ps1
 pwsh -File tests/Verify-WorkerDisplay.ps1 -Notifications
 ```

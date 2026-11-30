@@ -46,11 +46,11 @@ Phase 6 は利用者が対象を選択する手動キャプチャ・プレビュ
 
 解析は画像・プロンプト一回分だけを送り、会話履歴や DB へ追加しない。結果表示は既存 `ChatTranscriptView` を再利用する。AI 一時停止中・Worker 状態不明時は解析しない方針を採用し、排他取得後にも API で確認する。UI の既存状態更新で停止・未接続を検知した場合も中止を通知する。詳細な制約と未確認事項は [画面監視](features/screen-monitoring.md) を参照する。
 
-Phase 7 は既存 Worker が独立 STA・所有者 HWND・標準 Picker・WGC 対象・トレイを持ち、取得と現在画像1枚の Vision を実行する。Desktop 終了後も継続し、認証 API の約5秒ポーリングで状態とメモリ内コメントを再表示する。専用 Agent は追加しない。`ScreenMonitorService` は Application のユースケース、Windows 固有処理は新しい `Ateliers.Ai.Assistant.Windows` プロジェクトへ分離し、Phase 6 の Desktop アダプターも同じ取得・正規化を使う。Phase 6 導入時の配置を移動するもので、手動操作の仕様は維持する。
+Phase 7 は既存 Worker が独立 STA・所有者 HWND・標準 Picker・WGC 対象・トレイを持ち、取得と現在画像1枚の Vision を実行する。Desktop 終了後も継続し、認証 API の約5秒ポーリングで状態とメモリ内コメントを再表示する。専用 Agent は追加しない。`ScreenMonitorService` は Application のユースケース、Windows 固有処理は新しい `AtelierYuu.Ai.Assistant.Windows` プロジェクトへ分離し、Phase 6 の Desktop アダプターも同じ取得・正規化を使う。Phase 6 導入時の配置を移動するもので、手動操作の仕様は維持する。
 
 モデル排他は従来どおり共有する。自動ロード・自動アンロードは既存 Worker 設定に従い、監視中モデルの保持期限を要約で短縮しない。Desktop の自動解放前には稼働中 Worker の監視モデルを確認する。監視は解析中の周期をスキップし、AI 一時停止では取得も中止する。RSS 等の取得継続とは区別する。ロック・対象消失・Worker 終了で安全に止め、Worker 再起動は停止状態とする。画像は登録・一枚リース・解放後削除とし、画像・コメントの永続化や IPC 画像転送は行わない。設定・検証と制約は [Phase 7 実装記録](features/phase7-implementation-status.md) を正とする。
 
-音声出力は両 Phase の対象外で、Web 情報収集と画面監視の双方から利用できる時期未定の基盤候補とする。MCP 動画生成連携も旧 Phase 7 から時期未定へ移す。初期 MVP の到達点は [ロードマップ](roadmap.md#マイルストーン-ateliers-ai-assistant-初期-mvp) を参照する。
+音声出力は両 Phase の対象外で、Web 情報収集と画面監視の双方から利用できる時期未定の基盤候補とする。MCP 動画生成連携も旧 Phase 7 から時期未定へ移す。初期 MVP の到達点は [ロードマップ](roadmap.md#マイルストーン-atelier-yuu-ai-assistant-初期-mvp) を参照する。
 
 ## 論理的な責務
 

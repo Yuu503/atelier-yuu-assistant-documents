@@ -42,7 +42,7 @@ title: Phase 4 後の UI 整理・実装状況
 
 取得元 DTO の追加時は実装版 `4.0.1`、通知管理 API の追加後は **`4.1.0`**。旧 Worker が起動している場合は、**旧アプリの設定画面から Worker を停止し、更新後のアプリで開始し直す**。UI と Worker の版が不一致の場合に無条件で接続する挙動は追加しない。
 
-旧アプリを利用できない場合は、タスクマネージャーで実行ファイルの場所を確認し、対象環境の自分の `Ateliers.Ai.Assistant.Worker` を終了してから開始し直す。Ollama サーバーの終了は不要。
+旧アプリを利用できない場合は、タスクマネージャーで実行ファイルの場所を確認し、対象環境の自分の `AtelierYuu.Ai.Assistant.Worker` を終了してから開始し直す。Ollama サーバーの終了は不要。
 
 ## 更新・編集中の状態
 
@@ -88,10 +88,10 @@ title: Phase 4 後の UI 整理・実装状況
 ## 確認方法
 
 ```powershell
-dotnet build src/Ateliers.Ai.Assistant.Desktop -p:Platform=x64 -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=false
-dotnet build src/Ateliers.Ai.Assistant.Desktop -c Release -p:Platform=x64 -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=false
-dotnet run --project tests/Ateliers.Ai.Assistant.Desktop.Tests
-dotnet run --project tests/Ateliers.Ai.Assistant.Desktop.Tests -c Release
+dotnet build src/AtelierYuu.Ai.Assistant.Desktop -p:Platform=x64 -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=false
+dotnet build src/AtelierYuu.Ai.Assistant.Desktop -c Release -p:Platform=x64 -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=false
+dotnet run --project tests/AtelierYuu.Ai.Assistant.Desktop.Tests
+dotnet run --project tests/AtelierYuu.Ai.Assistant.Desktop.Tests -c Release
 powershell -File tests/Verify-UiRefactoring.ps1
 ```
 

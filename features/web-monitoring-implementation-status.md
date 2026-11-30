@@ -89,7 +89,7 @@ SQLite とファイルシステムをまたぐ完全な原子性は保証しな�
 
 再試行は同じフィード URL の次回取得が成功した際に行い、今回の最新10件に含まれる DB の未完了記事を対象にする。範囲外の未完了記事は保持するが、その回には再試行しない。完了済み記事は、明示削除しない限り更新による再要約・再通知を行わない。
 
-Markdown は `%LOCALAPPDATA%\Ateliers-Dev\Ai-Assistant\web-monitoring\articles\{内部GUID:N}.md` に保存し、Debug は `Ai-Assistant.Debug` を使う。タイトル・元 URL・公開日時・取得日時・モデル・入力範囲・要約を UTF-8 で出力し、同一ディレクトリの一時ファイルから置き換える。ファイル保存後、保存パスと通知を DB の1トランザクションで確定する。`WebNotifications.ArticleId` は主キー兼外部キーであり、記事1件につき最大1通知となる。
+Markdown は `%LOCALAPPDATA%\atelier-yuu\Ai-Assistant\web-monitoring\articles\{内部GUID:N}.md` に保存し、Debug は `Ai-Assistant.Debug` を使う。タイトル・元 URL・公開日時・取得日時・モデル・入力範囲・要約を UTF-8 で出力し、同一ディレクトリの一時ファイルから置き換える。ファイル保存後、保存パスと通知を DB の1トランザクションで確定する。`WebNotifications.ArticleId` は主キー兼外部キーであり、記事1件につき最大1通知となる。
 
 ## モデル・履歴・保存
 
@@ -104,8 +104,8 @@ Migration `20261028204923_WebMonitoring` は既存会話テーブルを変えず
 削除の追加改修では、最新10件の選択・範囲外の保留、複数／単一／全選択での削除、重複キーとファイルの消去、フィードに含まれる対象だけの新規再取得、ファイルが使用中の場合の部分失敗・ロールバック・再削除を検証し、全52シナリオが両構成で成功した。実画面でも複数選択・全選択・選択解除・確認キャンセル・削除後の再取得・再起動後の重複防止を確認した。
 
 ```powershell
-dotnet run --project tests/Ateliers.Ai.Assistant.Desktop.Tests
-dotnet run --project tests/Ateliers.Ai.Assistant.Desktop.Tests -c Release
+dotnet run --project tests/AtelierYuu.Ai.Assistant.Desktop.Tests
+dotnet run --project tests/AtelierYuu.Ai.Assistant.Desktop.Tests -c Release
 ./tests/Verify-WebMonitoringDisplay.ps1
 ./tests/Verify-WebArticleDeletion.ps1
 ```

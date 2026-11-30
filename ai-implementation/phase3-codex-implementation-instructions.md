@@ -3,14 +3,14 @@
 ## 対象リポジトリ
 
 アプリケーション:
-`yuu-git\ateliers-ai-assistant`
+`Yuu503\atelier-yuu-ai-assistant`
 
 設計ドキュメント:
-`yuu-git\ateliers-ai-assistant-documents`
+`Yuu503\atelier-yuu-ai-assistant-documents`
 
 ## 目的と位置付け
 
-Ateliers AI Assistant の Phase 3「Web 情報収集 MVP」を実装してください。既存の Phase 1（Ollama チャット）および Phase 2（SQLite / EF Core、設定・ログ、通知・メッセージ共通契約、Debug / Release データ分離）の実装とドキュメントを確認し、既存構成に沿って最小限の変更で実装してください。
+atelier-yuu AI Assistant の Phase 3「Web 情報収集 MVP」を実装してください。既存の Phase 1（Ollama チャット）および Phase 2（SQLite / EF Core、設定・ログ、通知・メッセージ共通契約、Debug / Release データ分離）の実装とドキュメントを確認し、既存構成に沿って最小限の変更で実装してください。
 
 この指示は設計上の要件です。実際のクラス名、DB 構造、画面構成、既存 API はリポジトリを調査してから決定してください。既存の `roadmap.md`、`architecture.md`、`data-design.md`、`data-storage-policy.md`、`features/web-monitoring.md` 等があれば読み、差分や矛盾があれば先に報告してください。
 
@@ -52,7 +52,7 @@ Ateliers AI Assistant の Phase 3「Web 情報収集 MVP」を実装してくだ
 
 ## 4. Markdown 保存
 
-- 保存先は `%LOCALAPPDATA%\Ateliers-Dev\Ai-Assistant\` 配下とし、既存のパス解決機構に従う。Debug は `Ai-Assistant.Debug`、Release は `Ai-Assistant`、自動テストは一時領域を使用する。
+- 保存先は `%LOCALAPPDATA%\atelier-yuu\Ai-Assistant\` 配下とし、既存のパス解決機構に従う。Debug は `Ai-Assistant.Debug`、Release は `Ai-Assistant`、自動テストは一時領域を使用する。
 - 例: `web-monitoring/articles/` 配下に Markdown を保存する。最終的な命名は既存のデータ保存方針と整合させる。
 - タイトル、元 URL、公開日時、取得日時、使用モデル、要約本文、情報源（フィードの概要に基づく等）を記録する。必要に応じて Docusaurus にも移しやすい形式とするが、Docusaurus への自動公開は行わない。
 - ファイル名は記事 ID 等に基づく安全で安定した名前とし、パス走査やファイル名衝突を防ぐ。文字コードは UTF-8。

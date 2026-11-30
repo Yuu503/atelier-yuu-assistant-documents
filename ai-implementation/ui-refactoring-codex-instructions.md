@@ -6,17 +6,17 @@ title: Codex 向け UI 改修指示
 
 ## 依頼内容
 
-Ateliers AI Assistant の WinUI 3 デスクトップ UI を、既存の動作を保ったまま情報設計から整理してください。現在は機能追加が先行し、設定や履歴、通知が一画面に混在しています。配色変更や機能追加ではなく、**ナビゲーション・Web 情報収集・設定の3箇所**を優先して改善します。
+atelier-yuu AI Assistant の WinUI 3 デスクトップ UI を、既存の動作を保ったまま情報設計から整理してください。現在は機能追加が先行し、設定や履歴、通知が一画面に混在しています。配色変更や機能追加ではなく、**ナビゲーション・Web 情報収集・設定の3箇所**を優先して改善します。
 
 ## 最初に読む資料
 
-- `ateliers-ai-assistant-documents/ui-design/README.md`
-- `ateliers-ai-assistant-documents/ui-design/ui-design-principles.md`
-- `ateliers-ai-assistant-documents/ui-design/navigation-and-screens.md`
-- `ateliers-ai-assistant-documents/ui-design/screen-specifications.md`
-- `ateliers-ai-assistant-documents/ui-design/references/reference-notification-original.png`
-- `ateliers-ai-assistant-documents/ui-design/mockups/notification-layout.png`
-- `ateliers-ai-assistant-documents/ui-design/mockups/settings-layout.png`
+- `atelier-yuu-ai-assistant-documents/ui-design/README.md`
+- `atelier-yuu-ai-assistant-documents/ui-design/ui-design-principles.md`
+- `atelier-yuu-ai-assistant-documents/ui-design/navigation-and-screens.md`
+- `atelier-yuu-ai-assistant-documents/ui-design/screen-specifications.md`
+- `atelier-yuu-ai-assistant-documents/ui-design/references/reference-notification-original.png`
+- `atelier-yuu-ai-assistant-documents/ui-design/mockups/notification-layout.png`
+- `atelier-yuu-ai-assistant-documents/ui-design/mockups/settings-layout.png`
 - 既存の `features/web-monitoring*.md`、`features/background-worker.md`、`features/model-management.md`、`architecture.md`、`development-guidelines.md` 等（存在するもの）
 
 ## 事前調査（コードを変更する前）

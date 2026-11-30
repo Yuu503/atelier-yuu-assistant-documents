@@ -96,10 +96,10 @@ Worker の約1秒ループから全監視を調べる。各監視は次の周期
 ## 検証と結果
 
 ```powershell
-dotnet build src/Ateliers.Ai.Assistant.Desktop/Ateliers.Ai.Assistant.Desktop.csproj -p:Platform=x64 -p:WindowsPackageType=None
-dotnet build src/Ateliers.Ai.Assistant.Desktop/Ateliers.Ai.Assistant.Desktop.csproj -c Release -p:Platform=x64 -p:WindowsPackageType=None
-dotnet run --project tests/Ateliers.Ai.Assistant.Desktop.Tests
-dotnet run --project tests/Ateliers.Ai.Assistant.Desktop.Tests -c Release
+dotnet build src/AtelierYuu.Ai.Assistant.Desktop/AtelierYuu.Ai.Assistant.Desktop.csproj -p:Platform=x64 -p:WindowsPackageType=None
+dotnet build src/AtelierYuu.Ai.Assistant.Desktop/AtelierYuu.Ai.Assistant.Desktop.csproj -c Release -p:Platform=x64 -p:WindowsPackageType=None
+dotnet run --project tests/AtelierYuu.Ai.Assistant.Desktop.Tests
+dotnet run --project tests/AtelierYuu.Ai.Assistant.Desktop.Tests -c Release
 pwsh -File tests/Verify-MultiScreenMonitor.ps1 -Model gemma3:4b -SecondModel qwen3.5:4b
 pwsh -File tests/Verify-ScreenMonitor.ps1 -Model gemma3:4b
 pwsh -File tests/Verify-MonitorApplicationTargets.ps1

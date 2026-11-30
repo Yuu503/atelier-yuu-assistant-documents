@@ -2,13 +2,13 @@
 
 ## 0. 依頼の目的
 
-Ateliers AI Assistant の Phase 5 を実装してください。既存の RSS / Atom 収集を維持しながら、最初の API 型情報源として **GitHub Releases** を追加します。取得方法が異なっても、既存の Worker による巡回、重複・差分判定、Ollama 要約、通知、記事管理を共通利用することが目的です。
+atelier-yuu AI Assistant の Phase 5 を実装してください。既存の RSS / Atom 収集を維持しながら、最初の API 型情報源として **GitHub Releases** を追加します。取得方法が異なっても、既存の Worker による巡回、重複・差分判定、Ollama 要約、通知、記事管理を共通利用することが目的です。
 
 **まず現行コードと設計資料を調査し、変更計画と仕様上の確認事項を提示してください。調査・計画の承認前に実装を開始しないでください。** 特に DB Migration、API 契約、Worker の実行方式、既存通知 ID の取り扱いは独断で確定しないこと。
 
 ## 1. 参照・遵守する資料
 
-- `ateliers-ai-assistant-documents/roadmap.md`（更新済み Phase 5 の定義）
+- `atelier-yuu-ai-assistant-documents/roadmap.md`（更新済み Phase 5 の定義）
 - `requirements.md`、`architecture.md`、`data-design.md`、`data-storage-policy.md`（存在する場合）、`development-guidelines.md`、`open-questions.md`
 - `features/web-monitoring.md`、`features/web-monitoring-implementation-status.md`、`features/background-worker.md`、UI 設計資料
 - 現行の Desktop / Application / Infrastructure / Worker / API / テストの実装

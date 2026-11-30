@@ -1,4 +1,4 @@
-# Ateliers AI Assistant — Phase 6 Codex 実装指示
+# atelier-yuu AI Assistant — Phase 6 Codex 実装指示
 
 ## 0. 依頼概要
 
@@ -10,7 +10,7 @@ Phase 7「継続画面監視・AI コメント MVP」へ発展可能な構成を
 
 ## 1. 最初に行う調査と報告（実装前）
 
-実装前に、アプリケーション本体と `ateliers-ai-assistant-documents` の最新状態を確認してください。特に以下を調査し、**変更予定ファイル、方式、未解決事項を短く報告してから実装に着手してください**。重大な仕様判断が必要な場合は確認を求めてください。
+実装前に、アプリケーション本体と `atelier-yuu-ai-assistant-documents` の最新状態を確認してください。特に以下を調査し、**変更予定ファイル、方式、未解決事項を短く報告してから実装に着手してください**。重大な仕様判断が必要な場合は確認を求めてください。
 
 - 現行ロードマップの Phase 6 / 7、MVP 到達条件、既存要件・アーキテクチャ文書。
 - WinUI 3 の画面構成、ナビゲーション、既存 AI チャット、画像貼り付け、画像送信、Markdown 表示の実装。
@@ -103,7 +103,7 @@ Phase 7「継続画面監視・AI コメント MVP」へ発展可能な構成を
 
 ## 6. ドキュメント更新
 
-実装と整合するよう `ateliers-ai-assistant-documents` を更新してください。
+実装と整合するよう `atelier-yuu-ai-assistant-documents` を更新してください。
 
 - Phase 6 の機能説明、操作手順、採用 API / キャプチャ方式、制約事項。
 - 既存 AI チャット・Ollama 連携との責務分担。

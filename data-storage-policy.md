@@ -1,4 +1,4 @@
-# Ateliers AI Assistant — アプリケーションデータ保存方針
+# atelier-yuu AI Assistant — アプリケーションデータ保存方針
 
 **MVP 完了後の複数監視:** Roaming `worker-settings.json` の `screenMonitors` に不変ID・名前・モデル・周期・プロンプト・定義Revisionを最大4件保存する。旧単一 `screenMonitor` は初回だけ原子的に移行し、空一覧から旧定義を復活させない。対象・稼働状態・画像・コメントは保存せず、Worker 再起動では全停止・対象再選択とする。本文は全監視で合計1 MiB、監視ごと最大200件。既存256 KiBの設定ファイル上限を保存前にも確認する。Debug／Release 分離・DB・記事・会話保存仕様は維持する。[移行と保持範囲](features/multi-screen-monitoring.md) を参照する。
 
@@ -17,9 +17,9 @@
 
 ## 1. 目的と基本方針
 
-Ateliers AI Assistant の設定、会話履歴、ログ等の保存場所を統一し、保守・調査・バックアップ時に利用者がデータの所在を把握できるようにする。
+atelier-yuu AI Assistant の設定、会話履歴、ログ等の保存場所を統一し、保守・調査・バックアップ時に利用者がデータの所在を把握できるようにする。
 
-- 開発元ディレクトリを `Ateliers-Dev` とする。Release のアプリケーションディレクトリは `Ai-Assistant`、Debug は `Ai-Assistant.Debug` とし、データを分離する。
+- 開発元ディレクトリを `atelier-yuu` とする。Release のアプリケーションディレクトリは `Ai-Assistant`、Debug は `Ai-Assistant.Debug` とし、データを分離する。
 - ユーザー設定は **Roaming**、容量が増えるデータや端末依存データは **Local** に保存する。
 - 保存先は Windows の既知フォルダー API から取得し、ユーザー名やドライブ文字をハードコードしない。
 - **設定画面から実際の保存先を確認し、エクスプローラーで開ける**ようにする。
@@ -32,22 +32,22 @@ Ateliers AI Assistant の設定、会話履歴、ログ等の保存場所を統�
 
 | データ種別 | 基準フォルダー | 相対パス例 | 備考 |
 |---|---|---|---|
-| ユーザー設定 | `%APPDATA%` | `Ateliers-Dev\Ai-Assistant\settings.json` | 小容量の設定のみ |
-| 会話履歴 DB | `%LOCALAPPDATA%` | `Ateliers-Dev\Ai-Assistant\data\assistant.db` | SQLite / EF Core |
+| ユーザー設定 | `%APPDATA%` | `atelier-yuu\Ai-Assistant\settings.json` | 小容量の設定のみ |
+| 会話履歴 DB | `%LOCALAPPDATA%` | `atelier-yuu\Ai-Assistant\data\assistant.db` | SQLite / EF Core |
 | 会話添付画像 | `%LOCALAPPDATA%` | SQLite DB 内 BLOB | Phase 2 の保存済み会話のみ |
-| アプリケーションログ | `%LOCALAPPDATA%` | `Ateliers-Dev\Ai-Assistant\logs\` | Phase 2 初期値は各2 MiB・最大3ファイル |
-| キャッシュ | `%LOCALAPPDATA%` | `Ateliers-Dev\Ai-Assistant\cache\` | 再生成可能なデータ |
-| 一時ファイル | `%LOCALAPPDATA%` | `Ateliers-Dev\Ai-Assistant\temp\` | 必要時のみ作成し適宜削除 |
+| アプリケーションログ | `%LOCALAPPDATA%` | `atelier-yuu\Ai-Assistant\logs\` | Phase 2 初期値は各2 MiB・最大3ファイル |
+| キャッシュ | `%LOCALAPPDATA%` | `atelier-yuu\Ai-Assistant\cache\` | 再生成可能なデータ |
+| 一時ファイル | `%LOCALAPPDATA%` | `atelier-yuu\Ai-Assistant\temp\` | 必要時のみ作成し適宜削除 |
 | Web 収集状態・実行履歴・通知 | `%LOCALAPPDATA%` | 既存の `data\assistant.db` | Phase 3 の追加 Migration |
-| 記事要約 Markdown | `%LOCALAPPDATA%` | `Ateliers-Dev\Ai-Assistant\web-monitoring\articles\{記事GUID:N}.md` | Phase 3。UTF-8、相対パスを DB に記録 |
+| 記事要約 Markdown | `%LOCALAPPDATA%` | `atelier-yuu\Ai-Assistant\web-monitoring\articles\{記事GUID:N}.md` | Phase 3。UTF-8、相対パスを DB に記録 |
 
 想定構成:
 
 ```text
-%APPDATA%\Ateliers-Dev\Ai-Assistant\
+%APPDATA%\atelier-yuu\Ai-Assistant\
 └── settings.json
 
-%LOCALAPPDATA%\Ateliers-Dev\Ai-Assistant\
+%LOCALAPPDATA%\atelier-yuu\Ai-Assistant\
 ├── data\
 │   └── assistant.db
 ├── logs\
@@ -61,8 +61,8 @@ Ateliers AI Assistant の設定、会話履歴、ログ等の保存場所を統�
 
 | 用途 | Roaming / Local 配下の基点 | 選択方法 |
 | --- | --- | --- |
-| Release | `Ateliers-Dev\Ai-Assistant\` | Release ビルドで自動決定 |
-| Debug | `Ateliers-Dev\Ai-Assistant.Debug\` | Debug ビルドで自動決定 |
+| Release | `atelier-yuu\Ai-Assistant\` | Release ビルドで自動決定 |
+| Debug | `atelier-yuu\Ai-Assistant.Debug\` | Debug ビルドで自動決定 |
 | 自動テスト | 検証ごとの一時フォルダー配下で環境別に解決 | テスト用の DI。利用者の保存先は使わない |
 
 従来のデータは移動・コピー・削除せず、そのまま Release 用として維持する。Debug は空の状態から開始し、Release の会話・設定を自動取り込みしない。既存会話が Debug の一覧に出なくなるのはこの分離によるもので、Release では引き続き利用できる。
@@ -138,7 +138,7 @@ Phase 3 は Roaming 設定にフィード URL と要約モデルを追加する�
 
 将来、別アカウントで動作する Windows Service を導入する場合、ユーザープロファイル配下の `%APPDATA%`／`%LOCALAPPDATA%` をサービスからそのまま参照する設計にはしない。
 
-- サービスが所有する共有データは `%PROGRAMDATA%\Ateliers-Dev\Ai-Assistant\` 等を候補として別途検討する。
+- サービスが所有する共有データは `%PROGRAMDATA%\atelier-yuu\Ai-Assistant\` 等を候補として別途検討する。
 - デスクトップ UI とサービス間は、権限・所有者・データの受け渡し方法を明確にする。
 - Phase 2 時点で ProgramData への保存やサービス用ディレクトリは実装しない。
 

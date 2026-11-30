@@ -1,8 +1,8 @@
 ---
-title: Ateliers AI Assistant ドキュメント
+title: atelier-yuu AI Assistant ドキュメント
 ---
 
-# Ateliers AI Assistant
+# atelier-yuu AI Assistant
 
 Windows 上で動作する、自分専用のローカル AI アシスタントを長期的に育てるプロジェクト。
 

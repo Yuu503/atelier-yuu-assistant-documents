@@ -12,7 +12,7 @@ title: Phase 7 継続画面監視の実装・運用
 
 既存 Worker が、独立した STA・Win32 メッセージループ・標準 `GraphicsCapturePicker` の所有者 HWND・WGC 対象・トレイを持つ。Desktop のプロセスやウィンドウをキャプチャの所有者にしない。標準 Picker の実選択、Worker 内のウィンドウ／ディスプレイ取得、実 `gemma3:4b` の Vision、Desktop 終了後の取得、再起動 Desktop の状態・コメント再表示が成立したため、本実装へ進んだ。専用 Capture Agent・Windows Service は追加していない。
 
-Windows 固有の単発取得・画像正規化を `Ateliers.Ai.Assistant.Windows` に移し、Desktop の既存キャプチャアダプターと Worker から共有する。コードの名前空間は Windows SDK と衝突しない `Ateliers.Ai.Assistant.Platform.Windows`。Core / Application / Infrastructure は引き続き OS のキャプチャ API に依存しない。Worker の対象 TFM は `net8.0-windows10.0.19041.0` へ変更した。第三者 NuGet・DB Migration は追加していない。
+Windows 固有の単発取得・画像正規化を `AtelierYuu.Ai.Assistant.Windows` に移し、Desktop の既存キャプチャアダプターと Worker から共有する。コードの名前空間は Windows SDK と衝突しない `AtelierYuu.Ai.Assistant.Platform.Windows`。Core / Application / Infrastructure は引き続き OS のキャプチャ API に依存しない。Worker の対象 TFM は `net8.0-windows10.0.19041.0` へ変更した。第三者 NuGet・DB Migration は追加していない。
 
 ## 操作と保持範囲
 
@@ -68,10 +68,10 @@ Debug／Release の x64 Unpackaged ビルドは警告0・エラー0。両構成�
 `Verify-WorkerProcess.ps1`、`Verify-ScreenAnalysis.ps1`、`Verify-WorkerDisplay.ps1 -GitHub`、`Verify-UiRefactoring.ps1` が成功した。実 Worker の認証・RSS・永続待機・起動時 Temp 回収、既存手動画面解析・ウィンドウ／ディスプレイ取得・18回反復、実 WinUI の GitHub 取得・通知・未読・タグ・削除・ログ・レイアウト・詳細スクロール保持・オフラインのチャット独立性を回帰確認した。
 
 ```powershell
-dotnet build src/Ateliers.Ai.Assistant.Desktop/Ateliers.Ai.Assistant.Desktop.csproj -p:Platform=x64 -p:WindowsPackageType=None
-dotnet build src/Ateliers.Ai.Assistant.Desktop/Ateliers.Ai.Assistant.Desktop.csproj -c Release -p:Platform=x64 -p:WindowsPackageType=None
-dotnet run --project tests/Ateliers.Ai.Assistant.Desktop.Tests
-dotnet run --project tests/Ateliers.Ai.Assistant.Desktop.Tests -c Release
+dotnet build src/AtelierYuu.Ai.Assistant.Desktop/AtelierYuu.Ai.Assistant.Desktop.csproj -p:Platform=x64 -p:WindowsPackageType=None
+dotnet build src/AtelierYuu.Ai.Assistant.Desktop/AtelierYuu.Ai.Assistant.Desktop.csproj -c Release -p:Platform=x64 -p:WindowsPackageType=None
+dotnet run --project tests/AtelierYuu.Ai.Assistant.Desktop.Tests
+dotnet run --project tests/AtelierYuu.Ai.Assistant.Desktop.Tests -c Release
 pwsh -File tests/Verify-ScreenMonitor.ps1 -Model gemma3:4b
 ```
 

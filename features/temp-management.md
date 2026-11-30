@@ -19,7 +19,7 @@ Phase 6 のキャプチャは従来どおり一枚をメモリ内で保持する
 `IApplicationPaths.TempDirectory` と `AppDataPaths` を再利用する。Release の実パスは次の構成で、Debug は `Ai-Assistant.Debug` に分離する。参照・起動だけで不要なフォルダーを作らない。
 
 ```text
-%LOCALAPPDATA%\Ateliers-Dev\Ai-Assistant\temp\v1\
+%LOCALAPPDATA%\atelier-yuu\Ai-Assistant\temp\v1\
   manager.lock
   <プロセス起動ごとの所有者GUID>\
     owner.lock
@@ -104,8 +104,8 @@ Capture は原則メモリ優先で、ディスクが必要になった場合だ
 新規プロジェクト・NuGet・DB Migration・Worker API の追加はない。
 
 ```powershell
-dotnet run --project tests/Ateliers.Ai.Assistant.Desktop.Tests -- --temp-tests
-dotnet run --project tests/Ateliers.Ai.Assistant.Desktop.Tests -c Release -- --temp-tests
+dotnet run --project tests/AtelierYuu.Ai.Assistant.Desktop.Tests -- --temp-tests
+dotnet run --project tests/AtelierYuu.Ai.Assistant.Desktop.Tests -c Release -- --temp-tests
 pwsh -File tests/Verify-WorkerProcess.ps1
 ```
 

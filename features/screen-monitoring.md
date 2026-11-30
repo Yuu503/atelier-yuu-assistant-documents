@@ -84,7 +84,7 @@ AI 一時停止中は監視の取得も解析も止め、新規画像で再開�
 - 画面キャプチャは **ユーザーセッション側** の Windows プロセスで実行する。
 - `Windows.Graphics.Capture` と標準 Picker を採用し、対象ウィンドウまたはディスプレイを選択する。
 - Windows Service にデスクトップキャプチャを直接担当させない。
-- Phase 7 は同じユーザーセッションの既存 Worker 内の STA・所有者 HWND で成立したため、専用 Agent を追加しない。Windows 固有の共通コードは `Ateliers.Ai.Assistant.Windows` へ分離し、Phase 6 の Desktop アダプターも再利用する。
+- Phase 7 は同じユーザーセッションの既存 Worker 内の STA・所有者 HWND で成立したため、専用 Agent を追加しない。Windows 固有の共通コードは `AtelierYuu.Ai.Assistant.Windows` へ分離し、Phase 6 の Desktop アダプターも再利用する。
 
 ## 初期 MVP 後も含む処理の構想（未確定）
 

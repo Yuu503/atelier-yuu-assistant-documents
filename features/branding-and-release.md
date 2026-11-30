@@ -31,7 +31,7 @@ Win32 マニフェストと既存 MSIX の版は `0.7.0.0` に合わせる。将
 
 ## 検証
 
-アプリ側の `CHANGELOG.md` に今回の結果・未検証事項を記録する。既存のテストランナーは `dotnet test` ではなく `dotnet run --project tests/Ateliers.Ai.Assistant.Desktop.Tests` で実行する。
+アプリ側の `CHANGELOG.md` に今回の結果・未検証事項を記録する。既存のテストランナーは `dotnet test` ではなく `dotnet run --project tests/AtelierYuu.Ai.Assistant.Desktop.Tests` で実行する。
 
 `tests/Verify-Branding.ps1` は、ICO の各サイズと範囲、EXE 内画像と原本のピクセル一致、Desktop / Worker の実行時 ICO 同梱、EXE / DLL の製品・版情報、既存パッケージ画像の寸法、manifest の版番号と Publisher を検証する。発行物は `-DesktopDirectory` で指定できる。利用者の DB・設定・起動登録には触れない。
 

@@ -2,14 +2,14 @@
 
 ## 0. 目的と進め方
 
-Ateliers AI Assistant の Phase 7（単一画面監視・AI コメント MVP）は完了扱いとする。今回は **複数の独立した画面監視セッション**を作成・操作できるように、既存の単一セッション前提を拡張する。将来の差分検出・監視別プロンプト・通知などを実装する前に、セッション単位の境界を整えることが目的であり、Vision 精度改善や高度な解析機能は含めない。
+atelier-yuu AI Assistant の Phase 7（単一画面監視・AI コメント MVP）は完了扱いとする。今回は **複数の独立した画面監視セッション**を作成・操作できるように、既存の単一セッション前提を拡張する。将来の差分検出・監視別プロンプト・通知などを実装する前に、セッション単位の境界を整えることが目的であり、Vision 精度改善や高度な解析機能は含めない。
 
 **最初に最新コードとドキュメントを調査し、現行の単一セッション依存箇所、推奨設計、互換性、検証計画を報告して承認を待つこと。承認前にコード・文書を変更しない。** 技術的な制約が判明した場合は代替案を報告し、無断でスコープを広げない。
 
 ## 1. 既存実装の確認事項
 
 - `phase7-implementation-status.md`、`phase7-codex-implementation-instructions.md`、Temp 管理、Worker API、モデル自動ロード／アンロード、画面監視 UI・テストの最新状態を確認する。
-- 現状は Worker がユーザーセッション内で Picker／WGC／キャプチャ／Vision／トレイを所有し、Desktop を閉じても監視継続する。`Ateliers.Ai.Assistant.Windows` のキャプチャ共通処理、`ScreenMonitorService`、`ScreenMonitorContracts`、`WorkerHost`、`WorkerApiClient.Screen`、`ScreenMonitorViewModel` 等の実コードを確認する。ファイル名・構成が変わっていれば実装を優先する。
+- 現状は Worker がユーザーセッション内で Picker／WGC／キャプチャ／Vision／トレイを所有し、Desktop を閉じても監視継続する。`AtelierYuu.Ai.Assistant.Windows` のキャプチャ共通処理、`ScreenMonitorService`、`ScreenMonitorContracts`、`WorkerHost`、`WorkerApiClient.Screen`、`ScreenMonitorViewModel` 等の実コードを確認する。ファイル名・構成が変わっていれば実装を優先する。
 - 既存のコメント履歴は Worker メモリ保持（直近200件・本文合計8 MiB）、設定は `worker-settings.json`、画像はメモリ優先・Temp 管理の既存上限を尊重する。**これらが現在の実コードでも同じか確認する。**
 - 既存の単一監視 API、設定 JSON、状態 DTO、イベント／キャンセル、Picker のスレッド所有、WGC リソースの破棄、UI の5秒程度の状態ポーリング、トレイの停止操作を調査する。
 

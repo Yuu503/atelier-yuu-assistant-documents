@@ -29,9 +29,9 @@ Worker が停止している場合もチャット、保存済み会話、ロー�
 ### 起動・配布
 
 - Desktop のビルド・発行時に `Worker/` を同梱する。Desktop と同じ Debug / Release 構成でビルドする。Worker は現在 .NET 8 / ASP.NET Core 8 のフレームワーク依存実行ファイルであり、配布先にも対応する **ASP.NET Core Runtime 8（x64）** が必要。Desktop の Windows App Runtime と WebView2 の前提条件も従来どおり。
-- 非パッケージ版: `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` に固定の Worker 実行ファイルを引用符付きで登録する。値名は Release `AteliersAiWorker`、Debug `AteliersAiWorker.Debug`。解除操作は該当する値だけを削除する。配置先を移動した場合は新しい場所から再登録する。
-- MSIX 版: 同梱マニフェストの `StartupTask`（`AteliersAiWorker`、初期無効）を使う。Windows が利用者・ポリシーによる無効状態を返す場合、アプリから強制的には解除しない。
-- Debug のパッケージ ID は `Ateliers.Ai.Assistant.Debug`、Release は従来の ID を維持する。設定・DB・エンドポイント・起動登録を環境別に分離する。
+- 非パッケージ版: `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` に固定の Worker 実行ファイルを引用符付きで登録する。値名は Release `AtelierYuuAiWorker`、Debug `AtelierYuuAiWorker.Debug`。解除操作は該当する値だけを削除する。配置先を移動した場合は新しい場所から再登録する。
+- MSIX 版: 同梱マニフェストの `StartupTask`（`AtelierYuuAiWorker`、初期無効）を使う。Windows が利用者・ポリシーによる無効状態を返す場合、アプリから強制的には解除しない。
+- Debug のパッケージ ID は `AtelierYuu.Ai.Assistant.Debug`、Release は従来の ID を維持する。設定・DB・エンドポイント・起動登録を環境別に分離する。
 - 同じ環境の Worker はロックファイルで1プロセスに限定し、重複起動は終了する。異常終了で OS がハンドルを解放すれば再起動可能。UI からの手動開始は可能だが、クラッシュ後の自動プロセス再起動や更新インストーラーは今回実装していない。
 
 新しい第三者 NuGet パッケージは追加せず、Worker は ASP.NET Core の共有フレームワークを利用する。Release の trimming 無効は維持する。開発環境では Debug / Release ビルドと Release の非パッケージ発行、Debug MSIX の生成・Worker 同梱を確認した。NuGet の脆弱性情報へ接続できない `NU1900`、MSIX のシンボル生成用 `mspdbcmf.exe` 不在の警告は環境由来として残り、チェックを無効化していない。
@@ -62,7 +62,7 @@ Worker が停止している場合もチャット、保存済み会話、ロー�
 | API 接続情報 | Local `worker/endpoint.json`、起動ごとに更新する秘密トークンを含む |
 | 診断ログ | Local `logs/ui.log` / `worker.log` と各 `.1` / `.2` |
 
-Roaming / Local の基点は Release `Ateliers-Dev/Ai-Assistant`、Debug `Ateliers-Dev/Ai-Assistant.Debug`。既存 Phase 3 の URL・要約モデルは Worker 設定がまだない初回に1情報源として取り込み、自動巡回 OFF で開始する。壊れた設定を初期値で上書きしない。
+Roaming / Local の基点は Release `atelier-yuu/Ai-Assistant`、Debug `atelier-yuu/Ai-Assistant.Debug`。既存 Phase 3 の URL・要約モデルは Worker 設定がまだない初回に1情報源として取り込み、自動巡回 OFF で開始する。壊れた設定を初期値で上書きしない。
 
 Migration `WorkerQueueAndSchedule` は既存の記事・通知・会話を残し、記事の処理状態と情報源状態テーブルを追加する。Desktop / Worker の DB 操作・Migration は同じファイルゲートで調整する。チャットの保存処理は Desktop に残す。
 
@@ -119,8 +119,8 @@ UI / Worker 別の JSON Lines に日時・分類・レベル・発生元・操�
 開発用テストは一意の一時領域と偽 RSS / Ollama を使い、通常のユーザーデータや実モデルを変更しない。Debug のみ隔離検証用引数を持ち、Release では受け付けない。
 
 ```powershell
-dotnet run --project tests/Ateliers.Ai.Assistant.Desktop.Tests
-dotnet run --project tests/Ateliers.Ai.Assistant.Desktop.Tests -c Release
+dotnet run --project tests/AtelierYuu.Ai.Assistant.Desktop.Tests
+dotnet run --project tests/AtelierYuu.Ai.Assistant.Desktop.Tests -c Release
 powershell -File tests/Verify-WorkerProcess.ps1
 powershell -File tests/Verify-WorkerDisplay.ps1
 ```

@@ -1,11 +1,11 @@
 # Phase 4 — 常駐・自動巡回：Codex 実装指示
 
 作成日: 2026-10-29  
-対象: Ateliers AI Assistant（WinUI 3 / .NET / SQLite・EF Core / Ollama）
+対象: atelier-yuu AI Assistant（WinUI 3 / .NET / SQLite・EF Core / Ollama）
 
 ## 0. 作業開始前に
 
-既存のアプリ本体および `ateliers-ai-assistant-documents` の現行ソース・設計文書を確認し、実際のプロジェクト構成・Phase 3 実装に合わせて実装してください。本文は実装方針であり、既存コードと矛盾するクラス名・パス・API を推測で固定しないでください。既存の Phase 1〜3 の動作を壊さず、必要な変更は小さな単位に分割してください。設計上の不明点や重大なトレードオフが判明した場合は、実装前に質問してください。
+既存のアプリ本体および `atelier-yuu-ai-assistant-documents` の現行ソース・設計文書を確認し、実際のプロジェクト構成・Phase 3 実装に合わせて実装してください。本文は実装方針であり、既存コードと矛盾するクラス名・パス・API を推測で固定しないでください。既存の Phase 1〜3 の動作を壊さず、必要な変更は小さな単位に分割してください。設計上の不明点や重大なトレードオフが判明した場合は、実装前に質問してください。
 
 ## 1. 目的と完了条件
 
@@ -37,8 +37,8 @@
 ## 3. データ保存・所有権・責務分離
 
 - 既存の保存方針を維持する。
-  - Release: `%APPDATA%\Ateliers-Dev\Ai-Assistant` / `%LOCALAPPDATA%\Ateliers-Dev\Ai-Assistant`
-  - Debug: `%APPDATA%\Ateliers-Dev\Ai-Assistant.Debug` / `%LOCALAPPDATA%\Ateliers-Dev\Ai-Assistant.Debug`
+  - Release: `%APPDATA%\atelier-yuu\Ai-Assistant` / `%LOCALAPPDATA%\atelier-yuu\Ai-Assistant`
+  - Debug: `%APPDATA%\atelier-yuu\Ai-Assistant.Debug` / `%LOCALAPPDATA%\atelier-yuu\Ai-Assistant.Debug`
   - テスト: 独立した一時領域
 - Web 情報収集の DB 更新・Markdown 書き込み・通知登録・記事削除は**原則 Worker 側の Application Service 経由**に集約する。UI と Worker が同一データを無調整で更新しない。
 - AI チャットの会話履歴やモデル検証 UI は今回 Worker へ移さない。既存チャットを維持する。
@@ -129,7 +129,7 @@
 
 ### 9.3 保存・プロセス間連携・安全性
 
-- Debug / Release のログは既存の `%LOCALAPPDATA%\Ateliers-Dev\Ai-Assistant[.Debug]` 配下で分離する。UI と Worker のログを画面上で統合して閲覧できるようにするが、**複数プロセスが同じファイルへ無調整で追記する設計は避ける**。プロセス別ファイル + 共通閲覧、あるいは既存基盤に適した安全な方式を選ぶ。
+- Debug / Release のログは既存の `%LOCALAPPDATA%\atelier-yuu\Ai-Assistant[.Debug]` 配下で分離する。UI と Worker のログを画面上で統合して閲覧できるようにするが、**複数プロセスが同じファイルへ無調整で追記する設計は避ける**。プロセス別ファイル + 共通閲覧、あるいは既存基盤に適した安全な方式を選ぶ。
 - 既存のログ出力を破壊せず、ログファイルのローテーション・保存上限・古いファイルの削除方針を明示する。DB にログ全文を重複保存する必要はない。実装形式は既存コードに合わせて判断する。
 - ログ閲覧画面が Worker の localhost API に依存して停止しないよう、読取専用のログ閲覧サービス等で責務を整理する。ファイル書込中・ローテーション中の読取や部分行は安全に扱う。
 - API 認証情報、秘密トークン、認証ヘッダー、個人情報、チャット本文、画像 Base64、RSS の全文などを不用意にログへ記録しない。**例外の詳細をシステムログへ出す場合も秘密情報をマスク**する。ログコピーは利用者の明示操作のみ。

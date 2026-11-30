@@ -161,7 +161,7 @@ Phase 7 のやり直しや新しい番号付き Phase とはせず、既存 Work
 
 旧設定は既存 Worker JSON 内へ移行し、モデル予約・画像ストア・全体本文1 MiBを全監視で共有する。Worker 再起動は全監視停止・対象再選択とする。専用 Agent・DB Migration・画像差分・複数画像同時推論・音声は追加しない。採用仕様、変更ファイル、検証と制約は [複数画面監視基盤](features/multi-screen-monitoring.md) を参照する。
 
-## マイルストーン: Ateliers AI Assistant 初期 MVP
+## マイルストーン: atelier-yuu AI Assistant 初期 MVP
 
 **Phase 7 完了時点を初期 MVP 到達点とする。** Phase 1 の AI チャット MVP とは区別し、次の二本柱を満たすことを条件とする。
 

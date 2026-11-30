@@ -66,7 +66,7 @@ title: Phase 5 GitHub Releases の実装状況と制約
 
 `IContentSource` が情報源設定を受け取る取得ポート。既存 `IFeedSource` は RSS 取得と既存テストの互換アダプターとして継承する。`ContentSourceRouter` は2種の振り分けだけを担当し、プラグイン登録基盤を持たない。HTTP/JSON は Infrastructure、巡回・待機・要約は Application の既存 Worker、入力と表示は Desktop に分離する。
 
-| 主なファイル（`src/Ateliers.Ai.Assistant.*` 以下） | 役割 |
+| 主なファイル（`src/AtelierYuu.Ai.Assistant.*` 以下） | 役割 |
 | --- | --- |
 | Application `WebMonitoring/ContentSources.cs` | 種別・取得ポート・GitHub入力正規化・メタデータ・安全な失敗 |
 | Application `WebMonitoring/WebContracts.cs` / `ArticleSummary.cs` | 任意メタデータと要約入力。ツール実行は追加しない |
@@ -86,10 +86,10 @@ title: Phase 5 GitHub Releases の実装状況と制約
 ## 確認方法
 
 ```powershell
-dotnet build src/Ateliers.Ai.Assistant.Desktop -p:Platform=x64 -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=false
-dotnet build src/Ateliers.Ai.Assistant.Desktop -c Release -p:Platform=x64 -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=false
-dotnet run --project tests/Ateliers.Ai.Assistant.Desktop.Tests
-dotnet run --project tests/Ateliers.Ai.Assistant.Desktop.Tests -c Release
+dotnet build src/AtelierYuu.Ai.Assistant.Desktop -p:Platform=x64 -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=false
+dotnet build src/AtelierYuu.Ai.Assistant.Desktop -c Release -p:Platform=x64 -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=false
+dotnet run --project tests/AtelierYuu.Ai.Assistant.Desktop.Tests
+dotnet run --project tests/AtelierYuu.Ai.Assistant.Desktop.Tests -c Release
 pwsh -File tests/Verify-WorkerDisplay.ps1 -GitHub
 pwsh -File tests/Verify-WorkerDisplay.ps1 -Notifications
 pwsh -File tests/Verify-UiRefactoring.ps1
@@ -98,7 +98,7 @@ pwsh -File tests/Verify-UiRefactoring.ps1
 明示的な実 API の取得確認（1ページ取得・永続化／Ollama操作なし）:
 
 ```powershell
-dotnet run --project tests/Ateliers.Ai.Assistant.Desktop.Tests -- --github-repository microsoft/vscode
+dotnet run --project tests/AtelierYuu.Ai.Assistant.Desktop.Tests -- --github-repository microsoft/vscode
 ```
 
 ## 確認結果と残る制約
